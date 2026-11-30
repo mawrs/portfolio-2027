@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Pill } from "@/components/pill";
 import { site } from "@/lib/content";
 
 type Crumb = { label: string; href?: string };
@@ -27,6 +28,9 @@ export function Breadcrumb({ crumbs = [] }: { crumbs?: Crumb[] }) {
         {home ? (
           <div className="flex min-w-0 flex-1 items-center overflow-hidden text-sm text-gray-600">
             <span className="truncate">{site.role}</span>
+            <span className="ml-1 shrink-0">
+              <Pill href={site.roleLink.href}>{site.roleLink.label}</Pill>
+            </span>
           </div>
         ) : (
           <div className="flex min-w-0 flex-1 items-center overflow-hidden text-sm text-gray-600">

@@ -32,7 +32,8 @@ export type Work = {
 
 export const site = {
   name: "Martin Tejeda",
-  role: "Designer and engineer",
+  role: "Product designer at",
+  roleLink: { label: "Robinhood", href: "https://robinhood.com" },
   description:
     "Martin Tejeda designs and builds products, websites, and identity systems.",
   email: "hello@martintejeda.com",

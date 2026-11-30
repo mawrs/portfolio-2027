@@ -325,18 +325,10 @@ export function Cover({
 
 export function Portrait() {
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-label="Martin Tejeda" className="aspect-square w-full">
-      <rect width="200" height="200" fill="#e6ebea" />
-      <text
-        x="100"
-        y="124"
-        textAnchor="middle"
-        fill="#3c4142"
-        fontSize="88"
-        fontWeight="500"
-      >
-        M
-      </text>
-    </svg>
+    <img
+      src="/portrait.jpg"
+      alt="Martin Tejeda"
+      className="aspect-square w-full object-cover object-center"
+    />
   );
 }
