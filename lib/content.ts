@@ -124,132 +124,193 @@ export const aboutMore: Inline[][] = [
 
 export const posts: Post[] = [
   {
-    slug: "things-worth-keeping",
-    title: "Things worth keeping",
-    date: "2026-07-26",
+    slug: "post-rationalism",
+    title: "Post-rationalism",
+    date: "2026-11-12",
     description:
-      "A short note on making things someone might still want next year.",
+      "The process of discovery is not the same as the process of justification.",
     body: [
       [
         text(
-          "I keep a short list of things I don't want to replace. A pen that still writes. A chair I never think about. Software that opens the same way it did two years ago.",
+          "How you find an idea and how you defend it are different jobs. Discovery is loose. You notice something, try it, and keep the part that holds. Justification comes after, when you need a reason someone else can follow.",
         ),
       ],
       [
         text(
-          "Most of what I make is the other kind of object: a site, a tool, a first version. Those should still be made as if someone might keep them. The alternative is a pile of things that only worked the week they shipped.",
+          "Running them in the same order is how good ideas get thrown out. If a thought has to arrive already argued, you only keep the ones that were easy to explain. A lot of the useful ones are obvious only after they have been used.",
         ),
       ],
       [
         text(
-          "When a product gets easier to produce, it gets easier to abandon. I try to spend the saved time on the parts that make it worth opening again. The empty state. The type. The one path that should feel obvious.",
-        ),
-      ],
-      [
-        text(
-          "That is the whole preference. Make fewer things, and make them so they can stay.",
+          "I try to let the finding happen first. The clean account can be written once there is something to account for.",
         ),
       ],
     ],
   },
   {
-    slug: "a-smaller-place-to-think",
-    title: "A smaller place to think",
-    date: "2026-04-28",
-    description: "Why Field is a canvas of notes instead of a straight line.",
+    slug: "logical-vs-psychological",
+    title: "Logical vs psychological",
+    date: "2026-10-07",
+    description:
+      "A lot of the best marketing comes from the psychological, rather than the logical.",
     body: [
       [
         text(
-          "Field started as a complaint. A document is a straight line, and a lot of thinking is not. I wanted a page where a note could sit beside the note that disagreed with it.",
+          "A logical case is easy to respect and hard to remember. It lists the reasons a careful person would agree. Most decisions are not made by that person, in that mood.",
         ),
       ],
       [
         text(
-          "It is a canvas of cards. You write, split, and drag. Nothing is generated for you. The point is to see the shape of a thought before you commit to a paragraph.",
+          "The marketing that stays with me works on a feeling first. Recognition, status, relief, the small fear of being the one who didn't switch. The facts are still there. They arrive as permission, after the feeling has already moved.",
         ),
       ],
       [
         text(
-          "I designed and built it alone. The hard part was not the canvas. It was how a card should move when you let go of it, and how quiet the page should stay while you are still deciding.",
-        ),
-      ],
-      [
-        text(
-          "It is still a personal tool. I open it when a document feels too early, then go back to writing once the shape is clear.",
+          "This only holds if the product is real. Psychology without the thing behind it is a trick. Psychology with the thing behind it is just a better description of how people choose.",
         ),
       ],
     ],
   },
   {
-    slug: "a-timer-on-purpose",
-    title: "A timer, on purpose",
-    date: "2026-03-22",
-    description: "Notes on Still, an interval timer that tries to disappear.",
+    slug: "building-for-the-outliers",
+    title: "Building for the outliers",
+    date: "2026-09-02",
+    description:
+      "Build for the weird, specific needs. That feedback is what makes a product world-class.",
     body: [
       [
         text(
-          "Still is an interval timer. One duration, a start button, and a screen that gets out of the way.",
+          "The average user asks for the average product. That feedback is useful for sanding off confusion. It is a poor guide for what the thing should become.",
         ),
       ],
       [
         text(
-          "I made it because the timers I already had were loud about everything except the time. Streaks, suggestions, a reason to open the app again tomorrow. I wanted the opposite. Set it, put the phone down, and hear a quiet end.",
+          "The people with a strange, specific need will tell you something the middle will not. They have already bent another tool to do the job. They notice the missing behavior because they hit it every day. Build for them and the product gets a point of view. Everyone else can still use a milder version of the same thing.",
         ),
       ],
       [
         text(
-          "Design and build were both mine. The clock was the easy part. Deciding what to leave out took longer than drawing the screen.",
-        ),
-      ],
-      [
-        text(
-          "If it works, you forget it is there. That felt like the right measure for this one.",
+          "I would rather hear from a few people who cannot work without a feature than from a crowd that would not mind it. The first group is how something becomes hard to replace.",
         ),
       ],
     ],
   },
   {
-    slug: "what-im-using",
-    title: "What I'm using",
-    date: "2026-01-10",
-    description: "A short list of tools, and a reason to keep it short.",
+    slug: "thinking-makes-you-too-logical",
+    title: "Thinking makes you too logical",
+    date: "2026-07-28",
+    description:
+      "If the solution is obvious, more thinking will hide it.",
     body: [
       [
         text(
-          "A paper notebook for anything I don't want in a database. A code editor with almost no theme. A browser, and too many tabs, which I am not going to pretend is a system.",
+          "Some problems have a plain answer, and thinking is how you miss it. You start generating options and weighing them. The obvious one stops looking like a candidate, because it feels too small for the time you have already spent.",
         ),
       ],
       [
         text(
-          "I change tools slowly. If something still works, I would rather learn it better than replace it. New software has a cost that doesn't show up in the feature list: you have to trust it again.",
+          "When the page is full of mechanisms, I try to ask what I would do if I were not allowed to be clever. Often that answer was available at the start.",
         ),
       ],
       [
         text(
-          "The list is short on purpose. When I add something, I try to take something else off.",
+          "Thinking is for the moment the obvious thing fails. It is a bad first move when the obvious thing would have worked.",
         ),
       ],
     ],
   },
   {
-    slug: "why-this-site-is-plain",
-    title: "Why this site is plain",
-    date: "2025-12-30",
-    description: "A column of text, a few pictures, and a way to get in touch.",
+    slug: "10x1-is-not-1x10",
+    title: "10x1 is not the same as 1x10",
+    date: "2026-06-16",
+    description:
+      "Ten people saving forty minutes is a convenience. One person saving four hundred is a different kind of change.",
     body: [
       [
         text(
-          "This site is a column of text, a few pictures, and a way to reach me. I made it this way because a personal site starts to collect chrome the moment you let it.",
+          "In math and science they are the same number. In a life they are not. Ten people each saving forty minutes on a faster train have had a nicer trip. One person saving four hundred minutes has been given most of a day.",
         ),
       ],
       [
         text(
-          "There is no menu. The name goes home. Writing is a list. Work is a picture and a paragraph. If that is enough, the extra pieces were never doing anything.",
+          "Products get scored as if the totals trade. A small gain for many people adds up on a chart. A large gain for one person looks narrow. The chart cannot say that the first is a convenience and the second is closer to science fiction: enough time back that the day itself changes.",
         ),
       ],
       [
         text(
-          "I will change it when the work changes. Until then I would rather edit a sentence than a layout.",
+          "Both can be worth building. They are not the same outcome.",
+        ),
+      ],
+    ],
+  },
+  {
+    slug: "information-asymmetry",
+    title: "Information asymmetry",
+    date: "2026-05-05",
+    description:
+      "Sellers know far more about what they are selling than buyers know about what they are buying.",
+    body: [
+      [
+        text(
+          "The person selling a thing has lived with it. They know what fails, what the demo is papering over, which sentence is doing more work than the product. The buyer has a page, a price, and a few claims.",
+        ),
+      ],
+      [
+        text(
+          "Some of that gap is just what it means to have made the thing. You cannot know it as well as the person who built it. A lot of marketing widens the gap anyway. The claim gets cleaner than the object, and the detail that would change the decision is the one left off the page.",
+        ),
+      ],
+      [
+        text(
+          "I am never sure how much of this is by design and how much is poor marketing. The test I trust is simple. After you have paid, are you learning what you were told, or what was left out?",
+        ),
+      ],
+    ],
+  },
+  {
+    slug: "placebo-effects",
+    title: "Placebo effects",
+    date: "2026-03-24",
+    description:
+      "The belief does part of the work, in medicine, in bravery, and in sleep.",
+    body: [
+      [
+        text(
+          "Placebo effects are everywhere once you start looking. Advil can hurt less because you trust the name. A drink can make you braver before the alcohol has had time to work. Melatonin can help you sleep because you have decided that tonight you will.",
+        ),
+      ],
+      [
+        text(
+          "These may not be the cleanest examples. A real ingredient and a believed one can sit in the same dose. The pattern is still hard to unsee. People respond to the story of what is about to happen, and that response becomes part of the result.",
+        ),
+      ],
+      [
+        text(
+          "If you make something a person uses on themselves, the frame is not decoration. It changes what they feel the thing did.",
+        ),
+      ],
+    ],
+  },
+  {
+    slug: "variance-is-killing-creativity",
+    title: "Variance is killing creativity",
+    date: "2026-02-10",
+    description:
+      "A small chance of a nightmare outweighs a likely, modest gain. That is why the safe name wins.",
+    body: [
+      [
+        text(
+          "A one percent chance of a nightmare dwarfs a ninety-nine percent chance of a ten percent gain. Expected value says take the gain. Almost nobody does. The bad story is heavier than its probability.",
+        ),
+      ],
+      [
+        text(
+          "This is why people trust large companies. They have a lot to lose if one customer has a terrible experience, and everyone knows it. Imagine an LG refrigerator that did not freeze. That story would travel. A refrigerator startup might survive the same mistake once. The company with the logo on a million kitchens cannot.",
+        ),
+      ],
+      [
+        text(
+          "The cost is creativity. New work has a wider spread of outcomes, including the bad tail. If the only acceptable risk is the one a large company would take, most of the interesting attempts never start. The caution makes sense for the buyer. It is a hard climate for anyone trying to make the next thing.",
         ),
       ],
     ],
@@ -302,13 +363,7 @@ export const works: Work[] = [
     ],
     scope: "Product design and development. Solo project.",
     stack: "React and TypeScript. A canvas, local state, and no backend.",
-    links: [
-      {
-        label: "Writeup",
-        href: "/writing/a-smaller-place-to-think",
-        text: "A smaller place to think",
-      },
-    ],
+    links: [],
     frames: 2,
   },
   {
@@ -332,13 +387,7 @@ export const works: Work[] = [
     ],
     scope: "iOS app design and development. Solo project.",
     stack: "SwiftUI. One screen, a timer, and a soft end chime.",
-    links: [
-      {
-        label: "Writeup",
-        href: "/writing/a-timer-on-purpose",
-        text: "A timer, on purpose",
-      },
-    ],
+    links: [],
     frames: 2,
   },
   {

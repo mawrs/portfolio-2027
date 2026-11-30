@@ -14,7 +14,7 @@ export default function WritingPage() {
     <Column>
       <Breadcrumb crumbs={[{ label: "Writing" }]} />
       <p className="pt-5 text-sm leading-[1.75] text-gray-600">
-        A collection of notes on design, software, and the things I use. It also
+        Notes on products, decisions, and how people actually choose. It also
         has <TextLink href="/feed.xml">RSS</TextLink>.
       </p>
       <section className="pt-6" aria-label="Writing">
