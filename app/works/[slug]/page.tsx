@@ -5,6 +5,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { Column } from "@/components/column";
 import { EndLink } from "@/components/end-link";
 import { Gallery } from "@/components/gallery";
+import { InProgressTag } from "@/components/in-progress-tag";
 import { RichText } from "@/components/rich-text";
 import { TextLink } from "@/components/text-link";
 
@@ -45,10 +46,13 @@ export default async function WorkPage({
       <div className="pt-8">
         <Gallery id={work.slug} title={work.title} frames={work.frames} />
         <div className="flex items-baseline justify-between gap-6 pt-6">
-          <h1 className="min-w-0 text-base font-medium leading-snug text-gray-900">
-            {work.title}
-            <span className="font-normal text-gray-600"> — {work.role}</span>
-          </h1>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <h1 className="min-w-0 text-base font-medium leading-snug text-gray-900">
+              {work.title}
+              <span className="font-normal text-gray-600"> — {work.role}</span>
+            </h1>
+            {work.inProgress ? <InProgressTag /> : null}
+          </div>
           <span className="shrink-0 text-sm text-gray-500 tabular-nums">
             {work.year}
           </span>

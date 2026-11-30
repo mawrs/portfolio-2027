@@ -28,6 +28,7 @@ export type Work = {
   stack: string;
   links: WorkLink[];
   frames: number;
+  inProgress?: boolean;
 };
 
 export const site = {
@@ -66,7 +67,7 @@ export const homeIntro: Inline[][] = [
   ],
   [
     text(
-      "I design and build products, websites, and identity systems. Lately: Field, Still, and a few quiet experiments.",
+      "I design and build products, websites, and identity systems. Lately: Facebook, ELFI, and SouthEast Bank.",
     ),
   ],
   [
@@ -101,12 +102,12 @@ export const aboutLead: Inline[][] = [
 
 export const aboutMore: Inline[][] = [
   [
-    text("Personal projects: "),
-    link("Field", "/works/field"),
+    text("Projects: "),
+    link("Facebook", "/works/studies"),
     text(", "),
-    link("Still", "/works/still"),
-    text(", and a handful of "),
-    link("studies", "/works/studies"),
+    link("ELFI", "/works/field"),
+    text(", and "),
+    link("SouthEast Bank", "/works/still"),
     text("."),
   ],
   [
@@ -320,147 +321,100 @@ export const posts: Post[] = [
 export const works: Work[] = [
   {
     slug: "studies",
-    title: "Studies",
-    role: "Personal experiments",
+    title: "Facebook",
+    role: "Cross-Profile Notifications",
     year: "2026",
     summary:
-      "A collection of small interface studies, made to learn a behavior or test an idea.",
+      "Toggle between notifications from different Pages without swapping the entire Facebook account.",
     body: [
       [
         text(
-          "These are not products. Each one is a single question: how a card should stack, how a list should reveal, how much motion a quiet page can take before it feels busy.",
+          "Notifications follow the account you are signed into. Someone who runs more than one Page has to leave that account to read the other stream.",
         ),
       ],
       [
         text(
-          "I keep them because the useful part is usually smaller than a project. A gesture. A proportion. A color that only works next to another color. The studies are where those get tried before they end up in something real.",
+          "This keeps the account in place and switches only the notifications, so each Page can be checked on its own.",
         ),
       ],
     ],
-    scope: "Personal experiments, built to learn one thing at a time.",
-    stack: "Mostly the web. HTML, CSS, and a little JavaScript.",
+    scope: "Product design for Page notifications without an account switch.",
+    stack: "Interface design.",
     links: [],
     frames: 2,
   },
   {
     slug: "field",
-    title: "Field",
-    role: "Product design and development",
+    title: "ELFI",
+    role: "Student Loan Financing",
     year: "2026",
     summary:
-      "A canvas of notes for thinking before the writing starts. Solo design and build. Cards you can split, drag, and leave beside each other.",
+      "Make it easier for college students to decipher between fixed vs variable rates of their private loans.",
     body: [
       [
         text(
-          "Field is for the stage when a document is too early. Notes sit on an open canvas instead of in a line, so two ideas can stay next to each other without one having to come first.",
+          "Private student loans are offered at a fixed rate or a variable one. On the page they can look like the same choice.",
         ),
       ],
       [
         text(
-          "There is no account and nothing is generated. It is a place to see the shape of a thought, then leave once a paragraph would do.",
+          "ELFI is for the comparison itself: a student should be able to see how the two rates behave before the terms are signed.",
         ),
       ],
     ],
-    scope: "Product design and development. Solo project.",
-    stack: "React and TypeScript. A canvas, local state, and no backend.",
+    scope: "Product design for reading fixed and variable private student loan rates.",
+    stack: "Interface design.",
     links: [],
     frames: 2,
   },
   {
     slug: "still",
-    title: "Still",
-    role: "iOS app design and development",
+    title: "SouthEast Bank",
+    role: "Bank account opening",
     year: "2026",
     summary:
-      "An interval timer for iOS. One duration, a start button, and a screen that gets out of the way. Solo design and build.",
+      "Making it easy for customers to open checking, savings, or CD accounts.",
     body: [
       [
         text(
-          "Still does one thing. You set a length of time, start it, and put the phone down. At the end it chimes once.",
+          "A new account starts with a choice: checking, savings, or a CD. The application is what comes after that choice, and it is easy to lose the thread.",
         ),
       ],
       [
         text(
-          "The design is whatever was left after removing streaks, suggestions, and a reason to open it tomorrow. The clock was easy. The leaving-out took longer.",
+          "This makes the choice and the steps that follow it straightforward, so opening the account is the simple part.",
         ),
       ],
     ],
-    scope: "iOS app design and development. Solo project.",
-    stack: "SwiftUI. One screen, a timer, and a soft end chime.",
+    scope: "Product design for opening checking, savings, and CD accounts.",
+    stack: "Interface design.",
     links: [],
     frames: 2,
   },
   {
     slug: "room",
-    title: "Room",
-    role: "Website design and development",
+    title: "Robinhood",
+    role: "Deactivation",
     year: "2025",
     summary:
-      "A website for a small studio. A typographic layout built around projects, a short index, and a journal.",
+      "Streamlining the deactivation process to allow customers to withdraw their funds quicker.",
     body: [
       [
         text(
-          "Room is a site for showing work without turning it into a campaign. Large type, a quiet grid, and pictures that are allowed to be the loudest thing on the page.",
+          "Deactivation is the moment a customer wants their money out. The steps in between are what slow the withdrawal down.",
         ),
       ],
       [
         text(
-          "The system is small on purpose: a project page, a list, and a journal. Enough to publish, not enough to maintain a second product.",
+          "This shortens that path so the funds can leave sooner, without a second process standing in the way.",
         ),
       ],
     ],
-    scope: "Website design and development.",
-    stack: "A typographic layout, a project index, and a journal.",
+    scope: "Product design for a faster deactivation and withdrawal.",
+    stack: "Interface design.",
     links: [],
     frames: 2,
-  },
-  {
-    slug: "signal",
-    title: "Signal",
-    role: "Logo and identity system",
-    year: "2025",
-    summary:
-      "Visual identity for a small press. A mark, a pair of typefaces, and a short system that works in print and on the web.",
-    body: [
-      [
-        text(
-          "Signal is an identity for a press that publishes slowly. The mark is a simple overlap, drawn so it still reads at the size of a spine and the size of a favicon.",
-        ),
-      ],
-      [
-        text(
-          "The system stays short. Two typefaces, a narrow palette, and a few rules for covers. Anything that needed a guideline for every case was probably too much.",
-        ),
-      ],
-    ],
-    scope: "Logo, typography, and a minimal identity system.",
-    stack: "A mark, two typefaces, and a palette shared by print and web.",
-    links: [],
-    frames: 2,
-  },
-  {
-    slug: "lark",
-    title: "Lark",
-    role: "Brand and app design",
-    year: "2025",
-    summary:
-      "A small product for keeping up with people you actually know. Naming, identity, and a first pass at the app.",
-    body: [
-      [
-        text(
-          "Lark is a concept for staying close to a few people, without a feed. The product is a short list of conversations and a nudge when one has gone quiet.",
-        ),
-      ],
-      [
-        text(
-          "I designed the name, the mark, and the main screens together, so the brand and the interface would feel like the same decision. It is a prototype, not a company.",
-        ),
-      ],
-    ],
-    scope: "Brand identity and product design for an early concept.",
-    stack: "Naming, a visual identity, and a prototype of the core loop.",
-    links: [],
-    frames: 2,
+    inProgress: true,
   },
 ];
 

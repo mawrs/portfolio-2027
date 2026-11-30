@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Work } from "@/lib/content";
 import { site } from "@/lib/content";
 import { Gallery } from "@/components/gallery";
+import { InProgressTag } from "@/components/in-progress-tag";
 import { RichText } from "@/components/rich-text";
 import { TextLink } from "@/components/text-link";
 import { getCard, type SheetCard } from "@/lib/sheet-cards";
@@ -699,17 +700,20 @@ export function WorkSheet({
                     appear={false}
                   />
                   <header className="flex flex-row items-start justify-between gap-4 pt-6 pb-4 sm:items-center">
-                    <div className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-1">
-                      <h1
-                        data-sheet-title=""
-                        className="text-base font-medium text-gray-900"
-                      >
-                        {work.title}
-                      </h1>
-                      <span data-sheet-type="" className="text-sm text-gray-600">
-                        <span className="hidden sm:inline">— </span>
-                        {work.role}
-                      </span>
+                    <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2">
+                      <div className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-1">
+                        <h1
+                          data-sheet-title=""
+                          className="text-base font-medium text-gray-900"
+                        >
+                          {work.title}
+                        </h1>
+                        <span data-sheet-type="" className="text-sm text-gray-600">
+                          <span className="hidden sm:inline">— </span>
+                          {work.role}
+                        </span>
+                      </div>
+                      {work.inProgress ? <InProgressTag /> : null}
                     </div>
                     <time
                       data-sheet-rise=""

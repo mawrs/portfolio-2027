@@ -4,9 +4,54 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/content";
 import { Cover } from "@/components/covers";
+import { InProgressTag } from "@/components/in-progress-tag";
 import { registerCard } from "@/lib/sheet-cards";
 
 const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+function CardBody({
+  work,
+  heroRef,
+  titleRef,
+  typeRef,
+  descRef,
+}: {
+  work: Work;
+  heroRef: React.Ref<HTMLDivElement>;
+  titleRef: React.Ref<HTMLSpanElement>;
+  typeRef: React.Ref<HTMLSpanElement>;
+  descRef: React.Ref<HTMLParagraphElement>;
+}) {
+  return (
+    <>
+      <div
+        ref={heroRef}
+        className="relative w-full overflow-hidden rounded-xl border border-gray-500/7 bg-gray-50"
+      >
+        <Cover id={work.slug} title={work.title} />
+      </div>
+      <div className="relative pt-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="min-w-0 text-sm font-medium text-gray-900">
+            <span ref={titleRef} className="inline-block">
+              {work.title}
+            </span>
+            <span className="font-normal text-gray-600">
+              {" "}
+              <span ref={typeRef} className="inline-block">
+                — {work.role}
+              </span>
+            </span>
+          </h3>
+          {work.inProgress ? <InProgressTag /> : null}
+        </div>
+        <p ref={descRef} className="pt-2 text-sm leading-[1.75] text-gray-600">
+          {work.summary}
+        </p>
+      </div>
+    </>
+  );
+}
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,9 +130,9 @@ export function WorkCard({ work }: { work: Work }) {
       <div
         className="relative"
         style={{ perspective: "1400px" }}
-        onMouseEnter={onEnter}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
+        onMouseEnter={work.inProgress ? undefined : onEnter}
+        onMouseMove={work.inProgress ? undefined : onMove}
+        onMouseLeave={work.inProgress ? undefined : onLeave}
       >
         <div
           ref={rootRef}
@@ -108,36 +153,21 @@ export function WorkCard({ work }: { work: Work }) {
               transition: "opacity 250ms ease-out",
             }}
           />
-          <Link
-            href={`/works/${work.slug}`}
-            scroll={false}
-            onClick={onOpen}
-            aria-label={`Open ${work.title}`}
-            className="block rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-300"
-          >
-            <div
-              ref={heroRef}
-              className="relative w-full overflow-hidden rounded-xl border border-gray-500/7 bg-gray-50"
+          {work.inProgress ? (
+            <div className="block">
+              <CardBody work={work} heroRef={heroRef} titleRef={titleRef} typeRef={typeRef} descRef={descRef} />
+            </div>
+          ) : (
+            <Link
+              href={`/works/${work.slug}`}
+              scroll={false}
+              onClick={onOpen}
+              aria-label={`Open ${work.title}`}
+              className="block rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-300"
             >
-              <Cover id={work.slug} title={work.title} />
-            </div>
-            <div className="relative pt-3">
-              <h3 className="text-sm font-medium text-gray-900">
-                <span ref={titleRef} className="inline-block">
-                  {work.title}
-                </span>
-                <span className="font-normal text-gray-600">
-                  {" "}
-                  <span ref={typeRef} className="inline-block">
-                    — {work.role}
-                  </span>
-                </span>
-              </h3>
-              <p ref={descRef} className="pt-2 text-sm leading-[1.75] text-gray-600">
-                {work.summary}
-              </p>
-            </div>
-          </Link>
+              <CardBody work={work} heroRef={heroRef} titleRef={titleRef} typeRef={typeRef} descRef={descRef} />
+            </Link>
+          )}
         </div>
       </div>
     </article>

@@ -228,77 +228,11 @@ function Room({ frame }: FrameProps) {
   );
 }
 
-function Signal({ frame }: FrameProps) {
-  const scale = frame === 1 ? 1.35 : 1;
-  return (
-    <>
-      <rect width="1080" height="1080" fill="#f6f3ec" />
-      <g transform={`translate(540 500) scale(${scale})`}>
-        <rect x="-150" y="-150" width="210" height="210" rx="28" fill="none" stroke="#3c4142" strokeWidth="10" />
-        <rect x="-60" y="-60" width="210" height="210" rx="28" fill="#3c4142" />
-      </g>
-      {frame === 0 && (
-        <text
-          x="540"
-          y="860"
-          textAnchor="middle"
-          fill="#828b8c"
-          fontSize="28"
-          letterSpacing="8"
-        >
-          SIGNAL
-        </text>
-      )}
-    </>
-  );
-}
-
-function Lark({ frame }: FrameProps) {
-  return (
-    <>
-      <rect width="1080" height="1080" fill={frame === 1 ? "#e7f0ea" : "#d9e6f6"} />
-      <rect x="0" y="760" width="1080" height="320" fill="#fcedca" />
-      <rect
-        x={frame === 1 ? 330 : 360}
-        y="180"
-        width="360"
-        height="720"
-        rx="48"
-        fill="#f7f7f5"
-      />
-      <circle cx="540" cy="300" r="36" fill="#6c9be1" />
-      {[0, 1, 2, 3].map((row) => (
-        <g key={row}>
-          <circle cx="430" cy={400 + row * 100} r="16" fill="#d5e2ea" />
-          <rect
-            x="466"
-            y={388 + row * 100}
-            width={row === 2 ? 140 : 180}
-            height="12"
-            rx="6"
-            fill="#d0d7d7"
-          />
-          <rect
-            x="466"
-            y={410 + row * 100}
-            width="90"
-            height="8"
-            rx="4"
-            fill="#e4e9e9"
-          />
-        </g>
-      ))}
-    </>
-  );
-}
-
 const covers = {
   studies: Studies,
   field: Field,
   still: Still,
   room: Room,
-  signal: Signal,
-  lark: Lark,
 };
 
 export function Cover({
