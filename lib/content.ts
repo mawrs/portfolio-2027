@@ -125,6 +125,30 @@ export const aboutMore: Inline[][] = [
 
 export const posts: Post[] = [
   {
+    slug: "a-need-is-a-verb",
+    title: "A need is a verb",
+    date: "2026-11-30",
+    description:
+      "People don't need a vase. They need to display flowers.",
+    body: [
+      [
+        text(
+          "People don't need a vase. They need to display flowers. They don't need a teacup. They need to drink tea. The object is a noun you can hold. The need is the action it stands in for.",
+        ),
+      ],
+      [
+        text(
+          "A brief that starts from the noun stays there. You can change the glaze, the handle, the weight, and still be improving the wrong thing. Flowers can hang from a nail or sit in a jar. Tea can be drunk from something that was never a cup. The verb is what survives when the product is swapped out.",
+        ),
+      ],
+      [
+        text(
+          "I try to write the need as something a person does. If the sentence still holds after the product is taken out of it, that sentence is the brief. The object is only one way to finish it.",
+        ),
+      ],
+    ],
+  },
+  {
     slug: "post-rationalism",
     title: "Post-rationalism",
     date: "2026-11-12",
