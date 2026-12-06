@@ -692,13 +692,7 @@ export function WorkSheet({
             >
               <div className="mx-auto w-full max-w-xl px-5 pb-16 sm:px-8">
                 <article className="pt-10">
-                  <Gallery
-                    id={work.slug}
-                    title={work.title}
-                    frames={work.frames}
-                    appear={false}
-                  />
-                  <header className="flex flex-row items-start justify-between gap-4 pt-6 pb-4 sm:items-center">
+                  <header className="flex flex-row items-start justify-between gap-4 pb-6 sm:items-center">
                     <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2">
                       <div className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-1">
                         <h1
@@ -721,15 +715,24 @@ export function WorkSheet({
                       {work.year}
                     </time>
                   </header>
+                  <Gallery
+                    id={work.slug}
+                    title={work.title}
+                    frames={work.frames}
+                    appear={false}
+                  />
                   {work.omitLead ? null : (
                     <p
                       data-sheet-desc=""
-                      className="pb-2 text-sm leading-[1.75] text-gray-600"
+                      className="pt-6 pb-2 text-sm leading-[1.75] text-gray-600"
                     >
                       {work.summary}
                     </p>
                   )}
-                  <div data-sheet-rise="" className="opacity-0">
+                  <div
+                    data-sheet-rise=""
+                    className={work.omitLead ? "pt-6 opacity-0" : "opacity-0"}
+                  >
                     <WorkBody work={work} />
                   </div>
                 </article>

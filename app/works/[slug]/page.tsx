@@ -31,8 +31,7 @@ async function WorkContent({ params }: { params: Params }) {
         crumbs={[{ label: "Works", href: "/#works" }, { label: work.title }]}
       />
       <div className="pt-8">
-        <Gallery id={work.slug} title={work.title} frames={work.frames} />
-        <div className="flex items-baseline justify-between gap-6 pt-6">
+        <div className="flex items-baseline justify-between gap-6 pb-6">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
             <h1 className="min-w-0 text-base font-medium leading-snug text-gray-900">
               {work.title}
@@ -44,13 +43,14 @@ async function WorkContent({ params }: { params: Params }) {
             {work.year}
           </span>
         </div>
+        <Gallery id={work.slug} title={work.title} frames={work.frames} />
         {work.omitLead ? (
-          <div className="pt-2">
+          <div className="pt-6">
             <WorkBody work={work} />
           </div>
         ) : (
           <>
-            <p className="pt-2 text-sm leading-[1.75] text-gray-600">{work.summary}</p>
+            <p className="pt-6 text-sm leading-[1.75] text-gray-600">{work.summary}</p>
             <WorkBody work={work} />
           </>
         )}

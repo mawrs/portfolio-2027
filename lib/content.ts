@@ -18,13 +18,18 @@ export type WorkLink = {
   text: string;
 };
 
+export type WorkNote = {
+  label: string;
+  text: string;
+};
+
 export type Work = {
   slug: string;
   title: string;
   role: string;
   year: string;
   summary: string;
-  notes: Block[];
+  notes: WorkNote[];
   links?: WorkLink[];
   frames: number;
   inProgress?: boolean;
@@ -216,9 +221,18 @@ export const works: Work[] = [
     summary:
       "Toggle between notifications from different Pages without swapping the entire Facebook account.",
     notes: [
-      "Notifications were tied to the signed-in account, so reading another Page meant leaving it. The decision was to move the stream and leave the account where it is.",
-      "That line was set with the people who run more than one Page and with the team on the notification surface. The account had to stay. The list was the part that could change.",
-      "It could move once a notification switch was accepted as something smaller than an account switch. The design stayed inside that agreement.",
+      {
+        label: "Decision",
+        text: "Notifications were tied to the signed-in account, so reading another Page meant leaving it. The decision was to move the stream and leave the account where it is.",
+      },
+      {
+        label: "Collaboration",
+        text: "That line was set with the people who run more than one Page and with the team on the notification surface. The account had to stay. The list was the part that could change.",
+      },
+      {
+        label: "Approval",
+        text: "It could move once a notification switch was accepted as something smaller than an account switch. The design stayed inside that agreement.",
+      },
     ],
     frames: 4,
   },
@@ -230,10 +244,22 @@ export const works: Work[] = [
     summary:
       "Make the rate, the plan, and the total of a private student loan understandable before a student continues.",
     notes: [
-      "40% continued. Students stalled on the plan, fixed versus variable, APR, and a total behind a click.",
-      "Two steps. The plan is named, the total is in the table, and APR is explained in place.",
-      "Four versions, one prototype. Product, engineering, and underwriting kept the chosen rate on the next screen.",
-      "Signup rose from 40% to 67%. They understood the loan.",
+      {
+        label: "Problem",
+        text: "40% continued. Students stalled on the plan, fixed versus variable, APR, and a total behind a click.",
+      },
+      {
+        label: "Decision",
+        text: "Two steps. The plan is named, the total is in the table, and APR is explained in place.",
+      },
+      {
+        label: "Collaboration",
+        text: "Four versions, one prototype. Product, engineering, and underwriting kept the chosen rate on the next screen.",
+      },
+      {
+        label: "Result",
+        text: "Signup rose from 40% to 67%. They understood the loan.",
+      },
     ],
     frames: 4,
     omitLead: true,
@@ -246,9 +272,18 @@ export const works: Work[] = [
     summary:
       "Making it easy for customers to open checking, savings, or CD accounts.",
     notes: [
-      "Checking, savings, and a CD were splitting into separate applications. The decision was one path, with the account type still visible after the choice is made.",
-      "The customer, the branch, and the review all meet on the same form. The work was keeping that handoff short, so each of them can see which step they are on.",
-      "Agreement was on the sequence: what is required now, what can wait, and that a CD uses the same front door as checking. After that, the screen could stay simple.",
+      {
+        label: "Decision",
+        text: "Checking, savings, and a CD were splitting into separate applications. The decision was one path, with the account type still visible after the choice is made.",
+      },
+      {
+        label: "Collaboration",
+        text: "The customer, the branch, and the review all meet on the same form. The work was keeping that handoff short, so each of them can see which step they are on.",
+      },
+      {
+        label: "Approval",
+        text: "Agreement was on the sequence: what is required now, what can wait, and that a CD uses the same front door as checking. After that, the screen could stay simple.",
+      },
     ],
     frames: 4,
   },
@@ -260,9 +295,18 @@ export const works: Work[] = [
     summary:
       "Streamlining the deactivation process to allow customers to withdraw their funds quicker.",
     notes: [
-      "Deactivation was holding the withdrawal. The decision was to let the money leave first, and treat closing the account as what follows.",
-      "The path is shared by the people who release the funds and the people who close the account. The order has to be one a customer can finish and both of those sides can still complete.",
-      "Still with review. The open question is how much of the closure can wait until the money is out, and what has to be confirmed before it goes.",
+      {
+        label: "Decision",
+        text: "Deactivation was holding the withdrawal. The decision was to let the money leave first, and treat closing the account as what follows.",
+      },
+      {
+        label: "Collaboration",
+        text: "The path is shared by the people who release the funds and the people who close the account. The order has to be one a customer can finish and both of those sides can still complete.",
+      },
+      {
+        label: "Approval",
+        text: "Still with review. The open question is how much of the closure can wait until the money is out, and what has to be confirmed before it goes.",
+      },
     ],
     frames: 4,
     inProgress: true,
