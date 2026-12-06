@@ -31,7 +31,7 @@ export type Work = {
   summary: string;
   notes: WorkNote[];
   links?: WorkLink[];
-  frames: number;
+  frames: string[];
   inProgress?: boolean;
   omitLead?: boolean;
 };
@@ -234,7 +234,7 @@ export const works: Work[] = [
         text: "It could move once a notification switch was accepted as something smaller than an account switch. The design stayed inside that agreement.",
       },
     ],
-    frames: 4,
+    frames: ["Page switcher", "Profile grid", "Notification stream", "Side by side"],
   },
   {
     slug: "field",
@@ -261,7 +261,7 @@ export const works: Work[] = [
         text: "Signup rose from 40% to 67%. They understood the loan.",
       },
     ],
-    frames: 4,
+    frames: ["Plan options", "Repayment paths", "Rate comparison", "Loan total"],
     omitLead: true,
   },
   {
@@ -285,7 +285,7 @@ export const works: Work[] = [
         text: "Agreement was on the sequence: what is required now, what can wait, and that a CD uses the same front door as checking. After that, the screen could stay simple.",
       },
     ],
-    frames: 4,
+    frames: ["Application timer", "Progress", "Account types", "Steps"],
   },
   {
     slug: "room",
@@ -308,7 +308,7 @@ export const works: Work[] = [
         text: "Still with review. The open question is how much of the closure can wait until the money is out, and what has to be confirmed before it goes.",
       },
     ],
-    frames: 4,
+    frames: ["Account overview", "Index", "Withdrawal", "Closing steps"],
     inProgress: true,
   },
 ];
