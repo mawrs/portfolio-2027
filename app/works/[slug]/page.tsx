@@ -44,8 +44,16 @@ async function WorkContent({ params }: { params: Params }) {
             {work.year}
           </span>
         </div>
-        <p className="pt-2 text-sm leading-[1.75] text-gray-600">{work.summary}</p>
-        <WorkBody work={work} />
+        {work.omitLead ? (
+          <div className="pt-2">
+            <WorkBody work={work} />
+          </div>
+        ) : (
+          <>
+            <p className="pt-2 text-sm leading-[1.75] text-gray-600">{work.summary}</p>
+            <WorkBody work={work} />
+          </>
+        )}
         <EndLink href="/#works">Go to works</EndLink>
       </div>
     </>

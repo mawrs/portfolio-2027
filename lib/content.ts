@@ -28,6 +28,7 @@ export type Work = {
   links?: WorkLink[];
   frames: number;
   inProgress?: boolean;
+  omitLead?: boolean;
 };
 
 export const site = {
@@ -227,13 +228,15 @@ export const works: Work[] = [
     role: "Student Loan Financing",
     year: "2026",
     summary:
-      "Make it easier for college students to decipher between fixed vs variable rates of their private loans.",
+      "Make the rate, the plan, and the total of a private student loan understandable before a student continues.",
     notes: [
-      "Fixed and variable were offered as if they were the same choice. The decision was to make the comparison the product: how each rate behaves, before anything is signed.",
-      "A student sees the page once. The people responsible for the terms see it on every loan. The comparison had to be plain enough for the first and exact enough for the second.",
-      "The rates stayed as they were. The yes was for showing the difference before the signature, without the disclosure turning into a second application.",
+      "40% continued. Students stalled on the plan, fixed versus variable, APR, and a total behind a click.",
+      "Two steps. The plan is named, the total is in the table, and APR is explained in place.",
+      "Four versions, one prototype. Product, engineering, and underwriting kept the chosen rate on the next screen.",
+      "Signup rose from 40% to 67%. They understood the loan.",
     ],
     frames: 4,
+    omitLead: true,
   },
   {
     slug: "still",

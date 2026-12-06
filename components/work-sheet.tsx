@@ -721,12 +721,14 @@ export function WorkSheet({
                       {work.year}
                     </time>
                   </header>
-                  <p
-                    data-sheet-desc=""
-                    className="pb-2 text-sm leading-[1.75] text-gray-600"
-                  >
-                    {work.summary}
-                  </p>
+                  {work.omitLead ? null : (
+                    <p
+                      data-sheet-desc=""
+                      className="pb-2 text-sm leading-[1.75] text-gray-600"
+                    >
+                      {work.summary}
+                    </p>
+                  )}
                   <div data-sheet-rise="" className="opacity-0">
                     <WorkBody work={work} />
                   </div>
