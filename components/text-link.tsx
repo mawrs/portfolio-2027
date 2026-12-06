@@ -39,7 +39,7 @@ export function TextLink({
   return (
     <Anchor
       href={href}
-      className="inline cursor-pointer text-gray-900 underline decoration-transparent underline-offset-[3px] duration-200 hover:decoration-gray-200 hover:duration-0"
+      className="inline cursor-pointer text-[#3366CC] underline decoration-transparent underline-offset-[3px] duration-200 hover:text-[#3056A9] hover:decoration-current hover:duration-0"
     >
       {children}
     </Anchor>
