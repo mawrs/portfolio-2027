@@ -45,19 +45,19 @@ export function Gallery({
 
   return (
     <div>
-      <div className="overflow-hidden">
+      <div className="overflow-hidden [container-type:inline-size]">
         <div
           className="flex gap-3 transition-transform duration-500 ease-out motion-reduce:transition-none"
           style={{
             transform: multiple
-              ? `translateX(calc(${index} * -1 * (86% + 0.75rem)))`
+              ? `translateX(calc(${index} * -1 * (86cqw + 0.75rem)))`
               : undefined,
           }}
         >
           {slides.map((frame) => (
             <div
               key={frame}
-              {...(frame === 0 ? { "data-sheet-hero": "" } : {})}
+              {...(frame === 0 ? { "data-sheet-hero": "" } : { "data-sheet-rest": "" })}
               className={`shrink-0 overflow-hidden rounded-xl border border-gray-500/7 bg-gray-50 ${
                 multiple ? "w-[86%]" : "w-full"
               } ${frame === 0 ? "" : extra}`}

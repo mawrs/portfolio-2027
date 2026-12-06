@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
+import { TextLink } from "@/components/text-link";
 import { site } from "@/lib/content";
 
 type Crumb = { label: string; href?: string };
@@ -29,12 +29,7 @@ export function Breadcrumb({ crumbs = [] }: { crumbs?: Crumb[] }) {
           <div className="flex min-w-0 flex-1 items-center overflow-hidden text-sm text-gray-600">
             <span className="truncate">{site.role}</span>
             <span className="ml-1 shrink-0">
-              <Pill
-                href={site.roleLink.href}
-                className="hover:bg-[#1f2123] hover:text-[#d5fd51]"
-              >
-                {site.roleLink.label}
-              </Pill>
+              <TextLink href={site.roleLink.href}>{site.roleLink.label}</TextLink>
             </span>
           </div>
         ) : (

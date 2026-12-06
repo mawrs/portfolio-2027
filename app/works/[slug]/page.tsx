@@ -6,8 +6,8 @@ import { Column } from "@/components/column";
 import { EndLink } from "@/components/end-link";
 import { Gallery } from "@/components/gallery";
 import { InProgressTag } from "@/components/in-progress-tag";
-import { RichText } from "@/components/rich-text";
 import { TextLink } from "@/components/text-link";
+import { WorkNotes } from "@/components/work-notes";
 
 export const instant = false;
 
@@ -58,15 +58,9 @@ export default async function WorkPage({
           </span>
         </div>
         <p className="pt-2 text-sm leading-[1.75] text-gray-600">{work.summary}</p>
-        <div className="pt-8">
-          <RichText blocks={work.body} />
+        <div className="pt-2">
+          <WorkNotes notes={work.notes} />
         </div>
-        <p className="pt-6 text-sm leading-[1.75] text-gray-600">
-          <span className="font-medium text-gray-900">Scope</span> {work.scope}
-        </p>
-        <p className="pt-2 text-sm leading-[1.75] text-gray-600">
-          <span className="font-medium text-gray-900">Stack</span> {work.stack}
-        </p>
         {work.links.length > 0 && (
           <div className="pt-6">
             <p className="text-sm text-gray-600">Links</p>

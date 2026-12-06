@@ -1,7 +1,6 @@
 export type Inline =
   | { kind: "text"; value: string }
-  | { kind: "link"; label: string; href: string }
-  | { kind: "pill"; label: string; href: string };
+  | { kind: "link"; label: string; href: string };
 
 export type Post = {
   slug: string;
@@ -23,9 +22,7 @@ export type Work = {
   role: string;
   year: string;
   summary: string;
-  body: Inline[][];
-  scope: string;
-  stack: string;
+  notes: string[];
   links: WorkLink[];
   frames: number;
   inProgress?: boolean;
@@ -53,12 +50,6 @@ const link = (label: string, href: string): Inline => ({
   label,
   href,
 });
-const pill = (label: string, href: string): Inline => ({
-  kind: "pill",
-  label,
-  href,
-});
-
 export const homeIntro: Inline[][] = [
   [
     text(
@@ -72,11 +63,11 @@ export const homeIntro: Inline[][] = [
   ],
   [
     text("Read more "),
-    pill("about", "/about"),
+    link("about", "/about"),
     text(" me, see my works below, find my "),
-    pill("writing", "/writing"),
+    link("writing", "/writing"),
     text(" here, or reach me at "),
-    pill("email", `mailto:${site.email}`),
+    link("email", `mailto:${site.email}`),
     text("."),
   ],
 ];
@@ -350,22 +341,13 @@ export const works: Work[] = [
     year: "2026",
     summary:
       "Toggle between notifications from different Pages without swapping the entire Facebook account.",
-    body: [
-      [
-        text(
-          "Notifications follow the account you are signed into. Someone who runs more than one Page has to leave that account to read the other stream.",
-        ),
-      ],
-      [
-        text(
-          "This keeps the account in place and switches only the notifications, so each Page can be checked on its own.",
-        ),
-      ],
+    notes: [
+      "Notifications were tied to the signed-in account, so reading another Page meant leaving it. The decision was to move the stream and leave the account where it is.",
+      "That line was set with the people who run more than one Page and with the team on the notification surface. The account had to stay. The list was the part that could change.",
+      "It could move once a notification switch was accepted as something smaller than an account switch. The design stayed inside that agreement.",
     ],
-    scope: "Product design for Page notifications without an account switch.",
-    stack: "Interface design.",
     links: [],
-    frames: 2,
+    frames: 4,
   },
   {
     slug: "field",
@@ -374,22 +356,13 @@ export const works: Work[] = [
     year: "2026",
     summary:
       "Make it easier for college students to decipher between fixed vs variable rates of their private loans.",
-    body: [
-      [
-        text(
-          "Private student loans are offered at a fixed rate or a variable one. On the page they can look like the same choice.",
-        ),
-      ],
-      [
-        text(
-          "ELFI is for the comparison itself: a student should be able to see how the two rates behave before the terms are signed.",
-        ),
-      ],
+    notes: [
+      "Fixed and variable were offered as if they were the same choice. The decision was to make the comparison the product: how each rate behaves, before anything is signed.",
+      "A student sees the page once. The people responsible for the terms see it on every loan. The comparison had to be plain enough for the first and exact enough for the second.",
+      "The rates stayed as they were. The yes was for showing the difference before the signature, without the disclosure turning into a second application.",
     ],
-    scope: "Product design for reading fixed and variable private student loan rates.",
-    stack: "Interface design.",
     links: [],
-    frames: 2,
+    frames: 4,
   },
   {
     slug: "still",
@@ -398,22 +371,13 @@ export const works: Work[] = [
     year: "2026",
     summary:
       "Making it easy for customers to open checking, savings, or CD accounts.",
-    body: [
-      [
-        text(
-          "A new account starts with a choice: checking, savings, or a CD. The application is what comes after that choice, and it is easy to lose the thread.",
-        ),
-      ],
-      [
-        text(
-          "This makes the choice and the steps that follow it straightforward, so opening the account is the simple part.",
-        ),
-      ],
+    notes: [
+      "Checking, savings, and a CD were splitting into separate applications. The decision was one path, with the account type still visible after the choice is made.",
+      "The customer, the branch, and the review all meet on the same form. The work was keeping that handoff short, so each of them can see which step they are on.",
+      "Agreement was on the sequence: what is required now, what can wait, and that a CD uses the same front door as checking. After that, the screen could stay simple.",
     ],
-    scope: "Product design for opening checking, savings, and CD accounts.",
-    stack: "Interface design.",
     links: [],
-    frames: 2,
+    frames: 4,
   },
   {
     slug: "room",
@@ -422,22 +386,13 @@ export const works: Work[] = [
     year: "2025",
     summary:
       "Streamlining the deactivation process to allow customers to withdraw their funds quicker.",
-    body: [
-      [
-        text(
-          "Deactivation is the moment a customer wants their money out. The steps in between are what slow the withdrawal down.",
-        ),
-      ],
-      [
-        text(
-          "This shortens that path so the funds can leave sooner, without a second process standing in the way.",
-        ),
-      ],
+    notes: [
+      "Deactivation was holding the withdrawal. The decision was to let the money leave first, and treat closing the account as what follows.",
+      "The path is shared by the people who release the funds and the people who close the account. The order has to be one a customer can finish and both of those sides can still complete.",
+      "Still with review. The open question is how much of the closure can wait until the money is out, and what has to be confirmed before it goes.",
     ],
-    scope: "Product design for a faster deactivation and withdrawal.",
-    stack: "Interface design.",
     links: [],
-    frames: 2,
+    frames: 4,
     inProgress: true,
   },
 ];

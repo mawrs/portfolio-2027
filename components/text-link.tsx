@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const className =
-  "inline cursor-pointer text-gray-600 underline decoration-gray-200 underline-offset-2 duration-150 hover:text-gray-800 hover:decoration-gray-700 hover:duration-0";
+  "inline cursor-pointer text-gray-900 underline decoration-transparent underline-offset-[3px] duration-200 hover:decoration-gray-200 hover:duration-0";
 
 export function TextLink({
   href,

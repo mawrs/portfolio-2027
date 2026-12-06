@@ -1,5 +1,4 @@
 import type { Inline } from "@/lib/content";
-import { Pill } from "@/components/pill";
 import { TextLink } from "@/components/text-link";
 
 export function RichText({
@@ -16,13 +15,6 @@ export function RichText({
           {line.map((part, partIndex) => {
             if (part.kind === "text") {
               return <span key={partIndex}>{part.value}</span>;
-            }
-            if (part.kind === "pill") {
-              return (
-                <Pill key={partIndex} href={part.href}>
-                  {part.label}
-                </Pill>
-              );
             }
             return (
               <TextLink key={partIndex} href={part.href}>

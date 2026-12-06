@@ -1,6 +1,39 @@
 type FrameProps = { frame: number };
 
 function Studies({ frame }: FrameProps) {
+  if (frame === 3) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f3f4f4" />
+        <rect x="150" y="220" width="340" height="640" rx="28" fill="#161616" />
+        <rect x="590" y="220" width="340" height="640" rx="28" fill="#f7f7f5" />
+        <rect x="650" y="300" width="180" height="18" rx="9" fill="#d5dbdb" />
+        <rect x="650" y="350" width="220" height="18" rx="9" fill="#e1e6e6" />
+        <rect x="650" y="430" width="220" height="120" rx="16" fill="#d7e4ec" />
+      </>
+    );
+  }
+
+  if (frame === 2) {
+    const rows = ["#243044", "#8e3d36", "#d7e4ec", "#f4e7c8"];
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f3f4f4" />
+        {rows.map((fill, row) => (
+          <rect
+            key={fill}
+            x="160"
+            y={180 + row * 180}
+            width="760"
+            height="140"
+            rx="24"
+            fill={fill}
+          />
+        ))}
+      </>
+    );
+  }
+
   if (frame === 1) {
     const tiles = [
       { x: 140, y: 180, fill: "#1b1b1b" },
@@ -62,6 +95,30 @@ function Studies({ frame }: FrameProps) {
 }
 
 function Field({ frame }: FrameProps) {
+  if (frame === 3) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f6f5f2" />
+        <rect x="180" y="340" width="280" height="400" rx="24" fill="#6c9be1" />
+        <rect x="620" y="500" width="280" height="240" rx="24" fill="#f4e7c8" />
+      </>
+    );
+  }
+
+  if (frame === 2) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f6f5f2" />
+        <line x1="160" y1="420" x2="920" y2="420" stroke="#6c9be1" strokeWidth="4" />
+        <line x1="160" y1="660" x2="920" y2="520" stroke="#c5cdcd" strokeWidth="4" />
+        <circle cx="160" cy="420" r="12" fill="#6c9be1" />
+        <circle cx="920" cy="420" r="12" fill="#6c9be1" />
+        <circle cx="160" cy="660" r="12" fill="#f6f5f2" stroke="#3c4142" strokeWidth="2.5" />
+        <circle cx="920" cy="520" r="12" fill="#f6f5f2" stroke="#3c4142" strokeWidth="2.5" />
+      </>
+    );
+  }
+
   const nodes =
     frame === 1
       ? [
@@ -128,6 +185,60 @@ function Field({ frame }: FrameProps) {
 }
 
 function Still({ frame }: FrameProps) {
+  if (frame === 3) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f4f5f4" />
+        {[0, 1, 2].map((step) => (
+          <g key={step}>
+            <circle
+              cx={270 + step * 270}
+              cy="540"
+              r="70"
+              fill={step === 2 ? "#6c9be1" : "#f7f7f5"}
+              stroke="#d7dedf"
+              strokeWidth="3"
+            />
+            {step < 2 && (
+              <line
+                x1={350 + step * 270}
+                y1="540"
+                x2={460 + step * 270}
+                y2="540"
+                stroke="#d7dedf"
+                strokeWidth="3"
+              />
+            )}
+          </g>
+        ))}
+      </>
+    );
+  }
+
+  if (frame === 2) {
+    const columns = [
+      { x: 170, h: 420, fill: "#d7e4ec" },
+      { x: 430, h: 560, fill: "#6c9be1" },
+      { x: 690, h: 300, fill: "#f4e7c8" },
+    ];
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f4f5f4" />
+        {columns.map((column) => (
+          <rect
+            key={column.x}
+            x={column.x}
+            y={860 - column.h}
+            width="220"
+            height={column.h}
+            rx="24"
+            fill={column.fill}
+          />
+        ))}
+      </>
+    );
+  }
+
   const y = frame === 1 ? 560 : 500;
   return (
     <>
@@ -166,6 +277,38 @@ function Still({ frame }: FrameProps) {
 }
 
 function Room({ frame }: FrameProps) {
+  if (frame === 3) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f7f6f4" />
+        {[0, 1, 2, 3].map((step) => (
+          <rect
+            key={step}
+            x="180"
+            y={200 + step * 170}
+            width={720 - step * 120}
+            height="110"
+            rx="20"
+            fill={step === 0 ? "#243044" : "#e7ecec"}
+          />
+        ))}
+      </>
+    );
+  }
+
+  if (frame === 2) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#ecefee" />
+        <text x="160" y="460" fill="#3c4142" fontSize="120" fontWeight="500">
+          $4,280
+        </text>
+        <rect x="160" y="540" width="420" height="18" rx="9" fill="#d5dbdb" />
+        <rect x="160" y="640" width="280" height="72" rx="16" fill="#6c9be1" />
+      </>
+    );
+  }
+
   if (frame === 1) {
     return (
       <>

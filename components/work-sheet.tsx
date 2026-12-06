@@ -6,8 +6,8 @@ import type { Work } from "@/lib/content";
 import { site } from "@/lib/content";
 import { Gallery } from "@/components/gallery";
 import { InProgressTag } from "@/components/in-progress-tag";
-import { RichText } from "@/components/rich-text";
 import { TextLink } from "@/components/text-link";
+import { WorkNotes } from "@/components/work-notes";
 import { getCard, type SheetCard } from "@/lib/sheet-cards";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -724,18 +724,12 @@ export function WorkSheet({
                   </header>
                   <p
                     data-sheet-desc=""
-                    className="pb-8 text-sm leading-[1.75] text-gray-600"
+                    className="pb-2 text-sm leading-[1.75] text-gray-600"
                   >
                     {work.summary}
                   </p>
                   <div data-sheet-rise="" className="opacity-0">
-                    <RichText blocks={work.body} />
-                    <p className="pt-6 text-sm leading-[1.75] text-gray-600">
-                      <span className="font-medium text-gray-900">Scope</span> {work.scope}
-                    </p>
-                    <p className="pt-2 text-sm leading-[1.75] text-gray-600">
-                      <span className="font-medium text-gray-900">Stack</span> {work.stack}
-                    </p>
+                    <WorkNotes notes={work.notes} />
                     {work.links.length > 0 && (
                       <div className="pt-6">
                         <p className="text-sm text-gray-600">Links</p>
