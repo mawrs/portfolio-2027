@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type FrameProps = { frame: number };
 
 function Studies({ frame }: FrameProps) {
@@ -402,9 +404,12 @@ export function Cover({
 
 export function Portrait() {
   return (
-    <img
+    <Image
       src="/portrait.jpg"
       alt="Martin Tejeda"
+      width={224}
+      height={224}
+      loading="eager"
       className="aspect-square w-full object-cover object-center"
     />
   );

@@ -6,8 +6,7 @@ import type { Work } from "@/lib/content";
 import { site } from "@/lib/content";
 import { Gallery } from "@/components/gallery";
 import { InProgressTag } from "@/components/in-progress-tag";
-import { TextLink } from "@/components/text-link";
-import { WorkNotes } from "@/components/work-notes";
+import { WorkBody } from "@/components/work-body";
 import { getCard, type SheetCard } from "@/lib/sheet-cards";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -729,19 +728,7 @@ export function WorkSheet({
                     {work.summary}
                   </p>
                   <div data-sheet-rise="" className="opacity-0">
-                    <WorkNotes notes={work.notes} />
-                    {work.links.length > 0 && (
-                      <div className="pt-6">
-                        <p className="text-sm text-gray-600">Links</p>
-                        <ul className="pt-1">
-                          {work.links.map((item) => (
-                            <li key={item.href} className="text-sm leading-[1.75] text-gray-600">
-                              {item.label}: <TextLink href={item.href}>{item.text}</TextLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    <WorkBody work={work} />
                   </div>
                 </article>
               </div>

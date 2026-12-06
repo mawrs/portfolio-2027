@@ -32,6 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${geist.variable} h-full antialiased`}
       data-footer-tone="light"
+      suppressHydrationWarning
     >
       <body className={`${geist.className} min-h-full text-foreground`}>
         <Script id="footer-tone" strategy="beforeInteractive">

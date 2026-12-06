@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/lib/content";
+import { Anchor } from "@/components/text-link";
 
 function formatTime(date: Date) {
   const formatted = new Intl.DateTimeFormat("en-US", {
@@ -23,15 +24,13 @@ function FooterLink({
   href: string;
   children: React.ReactNode;
 }) {
-  const external = href.startsWith("http");
   return (
-    <a
+    <Anchor
       href={href}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className="pill mx-1 my-0.5 inline-block rounded-sm bg-[var(--footer-link-bg)] px-1 pt-[5px] pb-1.5 text-[var(--footer-fg)] duration-200 hover:bg-[var(--footer-link-hover-bg)] hover:text-[var(--footer-link-hover-fg)] hover:duration-0"
     >
       {children}
-    </a>
+    </Anchor>
   );
 }
 

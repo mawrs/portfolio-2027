@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getWork, works } from "@/lib/content";
 import { Breadcrumb } from "@/components/breadcrumb";
@@ -6,40 +7,26 @@ import { Column } from "@/components/column";
 import { EndLink } from "@/components/end-link";
 import { Gallery } from "@/components/gallery";
 import { InProgressTag } from "@/components/in-progress-tag";
-import { TextLink } from "@/components/text-link";
-import { WorkNotes } from "@/components/work-notes";
+import { WorkBody } from "@/components/work-body";
 
-export const instant = false;
+type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
   return works.map((work) => ({ slug: work.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const work = getWork(slug);
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const work = getWork((await params).slug);
   if (!work) return {};
-  return {
-    title: work.title,
-    description: work.summary,
-  };
+  return { title: work.title, description: work.summary };
 }
 
-export default async function WorkPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const work = getWork(slug);
+async function WorkContent({ params }: { params: Params }) {
+  const work = getWork((await params).slug);
   if (!work) notFound();
 
   return (
-    <Column>
+    <>
       <Breadcrumb
         crumbs={[{ label: "Works", href: "/#works" }, { label: work.title }]}
       />
@@ -58,23 +45,19 @@ export default async function WorkPage({
           </span>
         </div>
         <p className="pt-2 text-sm leading-[1.75] text-gray-600">{work.summary}</p>
-        <div className="pt-2">
-          <WorkNotes notes={work.notes} />
-        </div>
-        {work.links.length > 0 && (
-          <div className="pt-6">
-            <p className="text-sm text-gray-600">Links</p>
-            <ul className="pt-1">
-              {work.links.map((item) => (
-                <li key={item.href} className="text-sm leading-[1.75] text-gray-600">
-                  {item.label}: <TextLink href={item.href}>{item.text}</TextLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <WorkBody work={work} />
         <EndLink href="/#works">Go to works</EndLink>
       </div>
+    </>
+  );
+}
+
+export default function WorkPage({ params }: { params: Params }) {
+  return (
+    <Column>
+      <Suspense fallback={null}>
+        <WorkContent params={params} />
+      </Suspense>
     </Column>
   );
 }

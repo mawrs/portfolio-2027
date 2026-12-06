@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getPost, posts } from "@/lib/content";
 import { Breadcrumb } from "@/components/breadcrumb";
@@ -6,34 +7,24 @@ import { Column } from "@/components/column";
 import { EndLink } from "@/components/end-link";
 import { RichText } from "@/components/rich-text";
 
-export const instant = false;
+type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const post = getPost(slug);
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const post = getPost((await params).slug);
   if (!post) return {};
   return { title: post.title, description: post.description };
 }
 
-export default async function PostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const post = getPost(slug);
+async function PostContent({ params }: { params: Params }) {
+  const post = getPost((await params).slug);
   if (!post) notFound();
 
   return (
-    <Column>
+    <>
       <Breadcrumb
         crumbs={[{ label: "Writing", href: "/writing" }, { label: post.title }]}
       />
@@ -49,6 +40,16 @@ export default async function PostPage({
         <RichText blocks={post.body} />
       </div>
       <EndLink href="/writing">Go to writing</EndLink>
+    </>
+  );
+}
+
+export default function PostPage({ params }: { params: Params }) {
+  return (
+    <Column>
+      <Suspense fallback={null}>
+        <PostContent params={params} />
+      </Suspense>
     </Column>
   );
 }
