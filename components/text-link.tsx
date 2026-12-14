@@ -4,14 +4,15 @@ export function Anchor({
   href,
   className,
   children,
+  ...rest
 }: {
   href: string;
   className?: string;
   children: React.ReactNode;
-}) {
+} & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   if (href.startsWith("/") && !href.startsWith("//")) {
     return (
-      <Link href={href} className={className}>
+      <Link href={href} className={className} {...rest}>
         {children}
       </Link>
     );
@@ -23,6 +24,7 @@ export function Anchor({
       href={href}
       className={className}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      {...rest}
     >
       {children}
     </a>

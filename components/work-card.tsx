@@ -126,7 +126,7 @@ export function WorkCard({ work }: { work: Work }) {
       : `transform 400ms ${ease}`;
 
   return (
-    <article className="pt-10 first:pt-0">
+    <article>
       <div
         className="relative"
         style={{ perspective: "1400px" }}

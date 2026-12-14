@@ -180,6 +180,7 @@ function makeText(source: HTMLElement | null, target: HTMLElement | null, durati
   if (from.height < 2 || to.height < 2) return null;
   const fromStyle = getComputedStyle(source);
   const toStyle = getComputedStyle(target);
+  const singleLine = to.height < (parseFloat(toStyle.lineHeight) || to.height) * 1.5;
   const el = document.createElement("div");
   el.setAttribute("aria-hidden", "true");
   el.textContent = (source.textContent || "").replace(/\s+/g, " ").trim();
@@ -197,6 +198,7 @@ function makeText(source: HTMLElement | null, target: HTMLElement | null, durati
     `line-height:${fromStyle.lineHeight}`,
     `letter-spacing:${fromStyle.letterSpacing}`,
     `color:${fromStyle.color}`,
+    singleLine ? "white-space:nowrap" : "",
   ].join(";");
   document.body.appendChild(el);
   const anim = el.animate(
@@ -206,12 +208,14 @@ function makeText(source: HTMLElement | null, target: HTMLElement | null, durati
         top: px(from.top),
         width: px(from.width),
         fontSize: fromStyle.fontSize,
+        lineHeight: fromStyle.lineHeight,
       },
       {
         left: px(to.left),
         top: px(to.top),
         width: px(to.width),
         fontSize: toStyle.fontSize,
+        lineHeight: toStyle.lineHeight,
       },
     ],
     { duration, easing: EASE, fill: "forwards" },
@@ -420,8 +424,22 @@ export function WorkSheet({
       );
     }
 
+    const enter = () => {
+      if (stale() || playedClose.current) return;
+      frame?.querySelectorAll<HTMLElement>("[data-sheet-rise]").forEach((el) => {
+        el.classList.remove("opacity-0");
+        el.classList.add("sheet-in");
+      });
+      frame?.querySelectorAll<HTMLElement>("[data-sheet-rest]").forEach((el) => {
+        el.classList.remove("opacity-0");
+        el.classList.add("sheet-fade");
+      });
+    };
+    let enterTimer = 0;
+
     const reveal = (plate?: HTMLElement) => {
       if (stale() || playedClose.current) return;
+      window.clearTimeout(enterTimer);
       if (card?.root.isConnected) card.root.style.opacity = "";
       if (frame) {
         frame.style.opacity = "1";
@@ -434,14 +452,7 @@ export function WorkSheet({
         });
       }
       if (backdrop) backdrop.style.opacity = "1";
-      frame?.querySelectorAll<HTMLElement>("[data-sheet-rise]").forEach((el) => {
-        el.classList.remove("opacity-0");
-        el.classList.add("sheet-in");
-      });
-      frame?.querySelectorAll<HTMLElement>("[data-sheet-rest]").forEach((el) => {
-        el.classList.remove("opacity-0");
-        el.classList.add("sheet-fade");
-      });
+      enter();
       plate?.remove();
       ghosts.current = ghosts.current.filter((ghost) => ghost !== plate);
       revealedRef.current = true;
@@ -505,6 +516,7 @@ export function WorkSheet({
         { duration: 500, easing: EASE, fill: "forwards" },
       );
       anims.current.push(frameAnim);
+      enterTimer = window.setTimeout(enter, 200);
       const handle = handleRef.current;
       const placeHandle = () => {
         if (!handle) return;
@@ -561,6 +573,7 @@ export function WorkSheet({
 
     return () => {
       ticket.current += 1;
+      window.clearTimeout(enterTimer);
       parkHandle();
       cancelAnimationFrame(holdScroll);
       const liveCard = getCard(work.slug);
