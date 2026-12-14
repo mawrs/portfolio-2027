@@ -142,41 +142,6 @@ button:focus-visible {
   animation: sheet-fade 280ms ease both;
 }
 
-@keyframes fx-wave {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  30% {
-    translate: 0 -0.28em;
-    rotate: -6deg;
-  }
-  60% {
-    translate: 0 0.06em;
-    rotate: 4deg;
-  }
-}
-
-.fx-link {
-  position: relative;
-  transition: color 200ms ease;
-}
-
-.fx-letter {
-  display: inline-block;
-  white-space: pre;
-}
-
-.fx-link:hover {
-  color: #fc5a28;
-  filter: var(--fx-filter);
-}
-
-.fx-link:hover .fx-letter {
-  animation: fx-wave 560ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 45ms) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .site-surface {
     transform: none !important;
@@ -185,14 +150,6 @@ button:focus-visible {
 
   .sheet-in,
   .sheet-fade {
-    animation: none;
-  }
-
-  .fx-link:hover {
-    filter: none;
-  }
-
-  .fx-link:hover .fx-letter {
     animation: none;
   }
 }

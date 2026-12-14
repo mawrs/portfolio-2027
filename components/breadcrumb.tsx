@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TextLink } from "@/components/text-link";
+import { FxLink } from "@/components/fx-link";
 import { site } from "@/lib/content";
 
 type Crumb = { label: string; href?: string };
@@ -26,10 +26,10 @@ export function Breadcrumb({ crumbs = [] }: { crumbs?: Crumb[] }) {
           —
         </span>
         {home ? (
-          <div className="flex min-w-0 flex-1 items-center overflow-hidden text-sm text-gray-600">
+          <div className="flex min-w-0 flex-1 items-center text-sm text-gray-600">
             <span className="truncate">{site.role}</span>
-            <span className="ml-1 shrink-0">
-              <TextLink href={site.roleLink.href}>{site.roleLink.label}</TextLink>
+            <span className="shrink-0">
+              <FxLink href={site.roleLink.href}>{site.roleLink.label}</FxLink>
             </span>
           </div>
         ) : (

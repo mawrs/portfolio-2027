@@ -60,8 +60,8 @@ const link = (label: string, href: string): Inline => ({
 });
 
 export const homeIntro: Block[] = [
-  "I care about software and design that hold up — useful first, and pleasant because they work.",
-  "I design and build products, websites, and identity systems. Lately: Facebook, ELFI, and SouthEast Bank.",
+  "I started my career at a design agency, working on projects for Facebook and Square.",
+  "I then ventured into fintech with MDSV Capital, SouthEast Bank, and now Robinhood.",
   [
     text("Read more "),
     link("about", "/about"),
