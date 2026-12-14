@@ -96,6 +96,98 @@ function Studies({ frame }: FrameProps) {
   );
 }
 
+function Suggested({ frame }: FrameProps) {
+  if (frame === 3) {
+    const bars = [
+      { x: 180, h: 280, fill: "#d7e4ec" },
+      { x: 360, h: 460, fill: "#6c9be1" },
+      { x: 540, h: 360, fill: "#243044" },
+      { x: 720, h: 520, fill: "#f4e7c8" },
+    ];
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f3f4f4" />
+        {bars.map((bar) => (
+          <rect
+            key={bar.x}
+            x={bar.x}
+            y={860 - bar.h}
+            width="140"
+            height={bar.h}
+            rx="20"
+            fill={bar.fill}
+          />
+        ))}
+      </>
+    );
+  }
+
+  if (frame === 2) {
+    const chips = [
+      { x: 160, y: 280, w: 280, fill: "#243044" },
+      { x: 470, y: 280, w: 200, fill: "#6c9be1" },
+      { x: 700, y: 280, w: 220, fill: "#d7e4ec" },
+      { x: 160, y: 480, w: 340, fill: "#f4e7c8" },
+      { x: 530, y: 480, w: 180, fill: "#8e3d36" },
+      { x: 740, y: 480, w: 180, fill: "#e7ecec" },
+      { x: 160, y: 680, w: 220, fill: "#6c9be1" },
+      { x: 410, y: 680, w: 300, fill: "#243044" },
+    ];
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f3f4f4" />
+        {chips.map((chip) => (
+          <rect
+            key={`${chip.x}-${chip.y}`}
+            x={chip.x}
+            y={chip.y}
+            width={chip.w}
+            height="120"
+            rx="60"
+            fill={chip.fill}
+          />
+        ))}
+      </>
+    );
+  }
+
+  if (frame === 1) {
+    const cards = [
+      { x: 120, fill: "#243044" },
+      { x: 400, fill: "#6c9be1" },
+      { x: 680, fill: "#f4e7c8" },
+    ];
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f3f4f4" />
+        {cards.map((card) => (
+          <rect
+            key={card.x}
+            x={card.x}
+            y="220"
+            width="260"
+            height="640"
+            rx="28"
+            fill={card.fill}
+          />
+        ))}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <rect width="1080" height="1080" fill="#f3f4f4" />
+      <rect x="220" y="140" width="640" height="150" rx="24" fill="#e7ecec" />
+      <rect x="220" y="330" width="200" height="280" rx="20" fill="#6c9be1" />
+      <rect x="440" y="330" width="200" height="280" rx="20" fill="#243044" />
+      <rect x="660" y="330" width="200" height="280" rx="20" fill="#f4e7c8" />
+      <rect x="220" y="650" width="640" height="120" rx="24" fill="#e7ecec" />
+      <rect x="220" y="800" width="640" height="120" rx="24" fill="#d7e4ec" />
+    </>
+  );
+}
+
 function Field({ frame }: FrameProps) {
   if (frame === 3) {
     return (
@@ -278,21 +370,32 @@ function Still({ frame }: FrameProps) {
   );
 }
 
-function Room({ frame }: FrameProps) {
+function Intake({ frame }: FrameProps) {
   if (frame === 3) {
     return (
       <>
-        <rect width="1080" height="1080" fill="#f7f6f4" />
+        <rect width="1080" height="1080" fill="#f6f4f0" />
         {[0, 1, 2, 3].map((step) => (
-          <rect
-            key={step}
-            x="180"
-            y={200 + step * 170}
-            width={720 - step * 120}
-            height="110"
-            rx="20"
-            fill={step === 0 ? "#243044" : "#e7ecec"}
-          />
+          <g key={step}>
+            <circle
+              cx={216 + step * 216}
+              cy="540"
+              r="36"
+              fill={step < 3 ? "#8e3d36" : "#f6f4f0"}
+              stroke="#8e3d36"
+              strokeWidth="4"
+            />
+            {step < 3 ? (
+              <line
+                x1={252 + step * 216}
+                y1="540"
+                x2={396 + step * 216}
+                y2="540"
+                stroke="#e4d5c8"
+                strokeWidth="4"
+              />
+            ) : null}
+          </g>
         ))}
       </>
     );
@@ -301,12 +404,14 @@ function Room({ frame }: FrameProps) {
   if (frame === 2) {
     return (
       <>
-        <rect width="1080" height="1080" fill="#ecefee" />
-        <text x="160" y="460" fill="#3c4142" fontSize="120" fontWeight="500">
-          $4,280
-        </text>
-        <rect x="160" y="540" width="420" height="18" rx="9" fill="#d5dbdb" />
-        <rect x="160" y="640" width="280" height="72" rx="16" fill="#6c9be1" />
+        <rect width="1080" height="1080" fill="#f6f4f0" />
+        <rect x="140" y="460" width="220" height="160" rx="24" fill="#243044" />
+        <line x1="360" y1="540" x2="500" y2="340" stroke="#e4d5c8" strokeWidth="3" />
+        <line x1="360" y1="540" x2="500" y2="540" stroke="#e4d5c8" strokeWidth="3" />
+        <line x1="360" y1="540" x2="500" y2="740" stroke="#e4d5c8" strokeWidth="3" />
+        <rect x="500" y="260" width="400" height="160" rx="24" fill="#f4e7c8" />
+        <rect x="500" y="460" width="400" height="160" rx="24" fill="#8e3d36" />
+        <rect x="500" y="660" width="400" height="160" rx="24" fill="#e7ecec" />
       </>
     );
   }
@@ -314,43 +419,19 @@ function Room({ frame }: FrameProps) {
   if (frame === 1) {
     return (
       <>
-        <rect width="1080" height="1080" fill="#f7f6f4" />
-        <text
-          x="120"
-          y="180"
-          fill="#3c4142"
-          fontSize="42"
-          fontWeight="500"
-        >
-          Index
-        </text>
-        {[0, 1, 2, 3, 4].map((row) => (
-          <g key={row}>
-            <line
-              x1="120"
-              y1={250 + row * 140}
-              x2="960"
-              y2={250 + row * 140}
-              stroke="#e1e6e6"
-            />
-            <text
-              x="120"
-              y={310 + row * 140}
-              fill="#3c4142"
-              fontSize="28"
-            >
-              {["Atlas", "North room", "Field notes", "Reprint", "Journal"][row]}
-            </text>
-            <text
-              x="960"
-              y={310 + row * 140}
-              textAnchor="end"
-              fill="#9aa4a5"
-              fontSize="24"
-            >
-              {2024 - row}
-            </text>
-          </g>
+        <rect width="1080" height="1080" fill="#f6f4f0" />
+        <rect x="160" y="180" width="280" height="720" rx="36" fill="#243044" />
+        <rect x="520" y="180" width="400" height="720" rx="28" fill="#f7f7f5" />
+        {[0, 1, 2, 3].map((row) => (
+          <rect
+            key={row}
+            x="580"
+            y={260 + row * 140}
+            width={row === 3 ? 180 : 280}
+            height="28"
+            rx="14"
+            fill={row === 1 ? "#8e3d36" : "#e7e2dc"}
+          />
         ))}
       </>
     );
@@ -358,26 +439,87 @@ function Room({ frame }: FrameProps) {
 
   return (
     <>
-      <rect width="1080" height="1080" fill="#ecefee" />
-      <rect x="150" y="150" width="780" height="780" rx="28" fill="#f7f7f5" />
-      <text x="200" y="250" fill="#3c4142" fontSize="48" fontWeight="500">
-        Room
-      </text>
-      <rect x="200" y="300" width="220" height="14" rx="7" fill="#d5dbdb" />
-      <rect x="200" y="360" width="300" height="250" rx="16" fill="#d7e2ea" />
-      <rect x="520" y="360" width="300" height="160" rx="16" fill="#f4e7c8" />
-      <rect x="520" y="540" width="300" height="70" rx="16" fill="#e7ecec" />
-      <rect x="200" y="640" width="620" height="16" rx="8" fill="#e1e6e6" />
-      <rect x="200" y="676" width="480" height="16" rx="8" fill="#e1e6e6" />
+      <rect width="1080" height="1080" fill="#f6f4f0" />
+      {[0, 1, 2, 3].map((row) => (
+        <rect
+          key={row}
+          x="180"
+          y={180 + row * 180}
+          width={row === 2 ? 420 : 720}
+          height="120"
+          rx="24"
+          fill={row === 0 ? "#243044" : row === 2 ? "#8e3d36" : "#e7e2dc"}
+        />
+      ))}
+    </>
+  );
+}
+
+function Verify({ frame }: FrameProps) {
+  if (frame === 3) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f4f6f5" />
+        <circle cx="540" cy="540" r="220" fill="none" stroke="#d7dedf" strokeWidth="3" />
+        <circle cx="540" cy="540" r="150" fill="#243044" />
+        <circle cx="540" cy="540" r="46" fill="#6c9be1" />
+      </>
+    );
+  }
+
+  if (frame === 2) {
+    const products = [
+      { x: 180, fill: "#e7ecec" },
+      { x: 430, fill: "#243044" },
+      { x: 680, fill: "#f4e7c8" },
+    ];
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f4f6f5" />
+        {products.map((product) => (
+          <rect
+            key={product.x}
+            x={product.x}
+            y="260"
+            width="220"
+            height="560"
+            rx="28"
+            fill={product.fill}
+          />
+        ))}
+      </>
+    );
+  }
+
+  if (frame === 1) {
+    return (
+      <>
+        <rect width="1080" height="1080" fill="#f4f6f5" />
+        <circle cx="540" cy="540" r="280" fill="none" stroke="#d7dedf" strokeWidth="3" />
+        <circle cx="540" cy="540" r="200" fill="none" stroke="#243044" strokeWidth="3" />
+        <circle cx="540" cy="540" r="120" fill="none" stroke="#6c9be1" strokeWidth="4" />
+        <line x1="220" y1="540" x2="860" y2="540" stroke="#6c9be1" strokeWidth="3" />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <rect width="1080" height="1080" fill="#f4f6f5" />
+      <circle cx="540" cy="540" r="260" fill="none" stroke="#d7dedf" strokeWidth="3" />
+      <circle cx="540" cy="540" r="180" fill="none" stroke="#243044" strokeWidth="3" />
+      <circle cx="540" cy="540" r="90" fill="#6c9be1" />
     </>
   );
 }
 
 const covers = {
   studies: Studies,
+  suggested: Suggested,
   field: Field,
   still: Still,
-  room: Room,
+  intake: Intake,
+  verify: Verify,
 };
 
 export function Cover({

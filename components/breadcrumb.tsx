@@ -29,6 +29,7 @@ export function Breadcrumb({ crumbs = [] }: { crumbs?: Crumb[] }) {
           <div className="flex min-w-0 flex-1 items-center text-sm text-gray-600">
             <span className="truncate">{site.role}</span>
             <span className="shrink-0">
+              {"\u00A0"}
               <FxLink href={site.roleLink.href}>{site.roleLink.label}</FxLink>
             </span>
           </div>

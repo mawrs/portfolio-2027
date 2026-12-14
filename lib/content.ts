@@ -43,8 +43,9 @@ export const site = {
   description:
     "Martin Tejeda designs and builds products, websites, and identity systems.",
   email: "hello@martintejeda.com",
-  location: "",
+  location: "Salt Lake City",
   timeZone: "America/Denver",
+  coordinates: { latitude: 40.7608, longitude: -111.891 },
   socials: [
     { label: "X", href: "https://x.com" },
     { label: "Are.na", href: "https://www.are.na" },
@@ -60,8 +61,7 @@ const link = (label: string, href: string): Inline => ({
 });
 
 export const homeIntro: Block[] = [
-  "I started my career at a design agency, working on projects for Facebook and Square.",
-  "I then ventured into fintech with MDSV Capital, SouthEast Bank, and now Robinhood.",
+  "I started my career at a design agency, working on projects for Facebook and Square. From there, ventured into fintech with MDSV Capital, SouthEast Bank, and now Robinhood.",
   [
     text("Read more "),
     link("about", "/about"),
@@ -237,6 +237,29 @@ export const works: Work[] = [
     frames: ["Page switcher", "Profile grid", "Notification stream", "Side by side"],
   },
   {
+    slug: "suggested",
+    title: "Facebook",
+    role: "Suggested For You",
+    year: "2026",
+    summary:
+      '"Suggested for you" section on the home feed to surface relevant content based on user interests and engagement patterns.',
+    notes: [
+      {
+        label: "Decision",
+        text: "The home feed showed what a person already followed. The decision was a section inside that feed for content they had not chosen yet, ranked from interests and what they actually engaged with.",
+      },
+      {
+        label: "Collaboration",
+        text: "Set with the people who shape the home feed. The section had to read as part of the feed, and the ranking had to come from interests and engagement rather than a separate destination.",
+      },
+      {
+        label: "Approval",
+        text: 'It could ship once "Suggested for you" was accepted as a section of the feed, not a new surface. The design stayed inside that agreement.',
+      },
+    ],
+    frames: ["Home feed", "Suggested row", "Interest signals", "Engagement"],
+  },
+  {
     slug: "field",
     title: "ELFI",
     role: "Student Loan Financing",
@@ -288,28 +311,50 @@ export const works: Work[] = [
     frames: ["Application timer", "Progress", "Account types", "Steps"],
   },
   {
-    slug: "room",
-    title: "Robinhood",
-    role: "Deactivation",
-    year: "2025",
+    slug: "intake",
+    title: "Slide",
+    role: "Insurance claim intake",
+    year: "2026",
     summary:
-      "Streamlining the deactivation process to allow customers to withdraw their funds quicker.",
+      "We spent a week in Tampa learning how agents triaged a claim over the phone, and turned that into a flow customers could complete themselves on the Slide website.",
     notes: [
       {
         label: "Decision",
-        text: "Deactivation was holding the withdrawal. The decision was to let the money leave first, and treat closing the account as what follows.",
+        text: "Agents were triaging a claim in a phone call. The decision was to turn that conversation into a flow a customer could finish on the site.",
       },
       {
         label: "Collaboration",
-        text: "The path is shared by the people who release the funds and the people who close the account. The order has to be one a customer can finish and both of those sides can still complete.",
+        text: "A week in Tampa with the people who take the calls. The questions, the order, and what they needed before a claim could move.",
       },
       {
         label: "Approval",
-        text: "Still with review. The open question is how much of the closure can wait until the money is out, and what has to be confirmed before it goes.",
+        text: "It could ship once the site followed the same triage the agents already used, and a customer could complete it without the call.",
       },
     ],
-    frames: ["Account overview", "Index", "Withdrawal", "Closing steps"],
-    inProgress: true,
+    frames: ["Call notes", "Triage", "Claim flow", "Customer steps"],
+  },
+  {
+    slug: "verify",
+    title: "Arcoscan",
+    role: "Biometric age verification",
+    year: "2026",
+    summary:
+      "Using biometric age verification to rethink how we can verify age online, especially for age-restricted products like alcohol and cigarettes.",
+    notes: [
+      {
+        label: "Decision",
+        text: "Age checks online were asking for a document. The decision was to verify age from a biometric check, at the moment a restricted product is sold.",
+      },
+      {
+        label: "Collaboration",
+        text: "Set with the people who sell age-restricted products. Alcohol and cigarettes were the cases that had to hold.",
+      },
+      {
+        label: "Approval",
+        text: "It could move once a biometric check was accepted as proof of age, and the check stayed on the purchase rather than a separate account.",
+      },
+    ],
+    frames: ["Age gate", "Biometric check", "Restricted products", "Verification"],
   },
 ];
 

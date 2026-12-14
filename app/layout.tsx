@@ -36,7 +36,7 @@ export default function RootLayout({
     >
       <body className={`${geist.className} min-h-full text-foreground`}>
         <Script id="footer-tone" strategy="beforeInteractive">
-          {`try{var h=new Date().getHours();document.documentElement.dataset.footerTone=h>=6&&h<18?"light":"dark"}catch(e){}`}
+          {`try{var h=+new Intl.DateTimeFormat("en-US",{hour:"numeric",hourCycle:"h23",timeZone:${JSON.stringify(site.timeZone)}}).format(new Date());document.documentElement.dataset.footerTone=h>=7&&h<17?"light":"dark"}catch(e){}`}
         </Script>
         <SiteSurface>{children}</SiteSurface>
         <Footer />
